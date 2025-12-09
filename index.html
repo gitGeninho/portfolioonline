@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Perfil</title>
+  <style>
+    :root{
+      --max-width: 1100px;
+      --gap: 1.25rem;
+      --accent: #2563eb;
+      --muted: #6b7280;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --radius: 12px;
+      --fw-regular: 400;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--bg); color:#0f172a; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    .container{
+      width:100%; max-width:var(--max-width); margin:2rem auto; padding:0 1rem;
+    }
+
+    header.site-header{
+      background:linear-gradient(90deg, rgba(37,99,235,0.12), rgba(99,102,241,0.06));
+      border-radius:var(--radius); padding:1rem; margin-bottom:1.25rem;
+    }
+
+    .header-grid{
+      display:grid; grid-template-columns: auto 1fr auto; gap:var(--gap); align-items:center;
+    }
+    /*usei icone pq nao consegui redimensionar imagens*/
+    .avatar{
+      width:84px; height:84px; border-radius:12px; background:linear-gradient(135deg,#e0f2fe,#c7d2fe); display:flex; align-items:center; justify-content:center; font-weight:700;
+    }
+
+    h1{margin:0; font-size:1.25rem}
+    p.lead{margin:0; color:var(--muted); font-size:0.95rem}
+
+    /* Grid principal */
+    main{
+      display:grid; gap:var(--gap);
+      grid-template-columns: 1fr;
+    }
+
+    /* telas grandes mostram duas colunas*/
+    @media(min-width:900px){
+      main{grid-template-columns: 320px 1fr; align-items:start}
+    }
+
+    aside.card, section.card{
+      background:var(--card); border-radius:var(--radius); padding:1rem; box-shadow: 0 6px 18px rgba(15,23,42,0.06);
+    }
+
+    .profile-meta{display:grid; gap:0.5rem}
+    .meta-row{display:flex; justify-content:space-between; color:var(--muted); font-size:0.95rem}
+
+    /* Educacao e portfolio usam grid de cards */
+    .right-grid{display:grid; gap:var(--gap)}
+    .cards-row{display:grid; gap:var(--gap)}
+
+    /* telas maiores mostra lado a lado */
+    @media(min-width:720px){
+      .cards-row{grid-template-columns:1fr 1fr}
+    }
+
+    ul.simple{list-style:none; padding:0; margin:0}
+    ul.simple li{padding:0.35rem 0; border-bottom:1px dashed #eef2ff}
+
+    .curiosidades-list{display:grid; gap:0.5rem}
+    .curiosity{padding:0.5rem; border-radius:8px; background:linear-gradient(180deg,#ffffff,#fbfdff); border:1px solid #f1f5f9}
+
+   
+    form{display:grid; gap:0.75rem}
+    input[type="text"], input[type="email"], textarea{
+      width:100%; padding:0.6rem 0.75rem; border-radius:8px; border:1px solid #e6eefc; font-size:0.95rem
+    }
+    button{background:var(--accent); color:white; border:0; padding:0.7rem 0.9rem; border-radius:8px; cursor:pointer}
+    button:active{transform:translateY(1px)}
+
+    footer.site-footer{margin-top:1rem; text-align:center; color:var(--muted); font-size:0.9rem}
+
+    
+    .tag{display:inline-block; padding:0.2rem 0.5rem; border-radius:999px; background:#eef2ff; color:var(--accent); font-weight:600; font-size:0.78rem}
+    .small{font-size:0.92rem; color:var(--muted)}
+
+  </style>
+</head>
+<body>
+  <nav style="background:#ffffff; padding:0.75rem 1rem; box-shadow:0 2px 6px rgba(0,0,0,0.05); position:sticky; top:0; z-index:50;">
+    
+    <div class="container" style="display:flex; gap:1.25rem;">
+      <a href="#perfil" style="text-decoration:none; color:#2563eb; font-weight:600;">Perfil</a>
+      <a href="#formacao" style="text-decoration:none; color:#2563eb; font-weight:600;">Formação</a>
+      <a href="#portfolio" style="text-decoration:none; color:#2563eb; font-weight:600;">Portfólio</a>
+      <a href="#contato" style="text-decoration:none; color:#2563eb; font-weight:600;">Contato</a>
+    </div>
+  </nav>
+  <div class="container">
+    <header class="site-header">
+      <div class="header-grid">
+        <div class="avatar">GJ</div>
+        <div>
+          <h1>Genesio Junior <span class="tag">Desenvolvedor Jr.</span></h1>
+          <p class="lead">Sou desenvolvedor com interesse em automação, extração de dados e interfaces simples, focado em entregar código limpo.</p>
+        </div>
+        <div class="small">Atualizado: <strong id="data-atual"></strong></div>
+      </div>
+    </header>
+
+    <main>
+      <aside id="perfil" class="card">
+        <h2>Perfil</h2>
+        <div class="profile-meta">
+          <p class="small">Resumo</p>
+          <p>Entusiasta por soluções práticas com Python e desenvolvimento web. Gosto de aprender e documentar processos.</p>
+
+          <div class="meta-row"><span>Local</span><span>Brasil</span></div>
+          <div class="meta-row"><span>Experiência</span><span>1–3 anos</span></div>
+          <div class="meta-row"><span>Stack</span><span>Python • HTML/CSS/JS</span></div>
+
+          <div style="margin-top:0.5rem">
+            <a href="#contato" class="small">Entrar em contato →</a>
+          </div>
+        </div>
+      </aside>
+
+      <div class="right-grid">
+        <section id="formacao" class="card">
+          <h2>Formação</h2>
+          <div class="cards-row" style="margin-top:0.6rem">
+            <div>
+              <h3 style="margin:0;font-size:1rem">Bacharelado / Cursos</h3>
+              <ul class="simple" style="margin-top:0.6rem">
+                <li><strong>Analise e desenvolvimento de Sistemas</strong><br><span class="small">Uninter — 2022-atualmente</span></li>
+                <li><strong>Curso tecninco em informatica</strong><br><span class="small">Cotuca — Unicamp</span></li>
+                
+              </ul>
+            </div>
+
+            <div>
+              <h3 style="margin:0;font-size:1rem">Habilidades</h3>
+              <ul class="simple" style="margin-top:0.6rem">
+                <li>Extração de dados de documentos</li>
+                <li>APIs REST</li>
+                <li>HTML5 / CSS Grid / JS</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="portfolio" class="card" style="margin-top:0.75rem">
+          <h2>Portfólio</h2>
+          <div class="curiosidades-list" style="margin-top:0.6rem">
+            <div class="curiosity"> <a href="https://github.com/gitGeninho/Pratica1"> Projeto de pratica 1 </a>  </div>
+          
+          </div>
+        </section>
+
+        <section id="contato" class="card" style="margin-top:0.75rem">
+          <h2>Contato</h2>
+          <p class="small">Use o formulário abaixo para enviar uma mensagem rápida.</p>
+          <form id="contactForm" onsubmit="return enviarMensagem(event)">
+            <label for="nome">Nome</label>
+            <input id="nome" type="text" placeholder="Seu nome" required>
+
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="seu@exemplo.com" required>
+
+            <label for="mensagem">Mensagem</label>
+            <textarea id="mensagem" rows="4" placeholder="Escreva sua mensagem" required></textarea>
+
+            <div style="display:flex; gap:0.5rem; justify-content:flex-end; align-items:center; margin-top:0.25rem">
+              <button type="submit">Enviar</button>
+            </div>
+
+            <div id="formMsg" class="small" aria-live="polite" style="margin-top:0.5rem"></div>
+          </form>
+        </section>
+
+        <footer class="site-footer">Feito com HTML, CSS e JavaScript — layout por <strong>Genesio</strong> centralizado.</footer>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Exibir data atual (somente apresentação)
+    document.getElementById('data-atual').textContent = new Date().toLocaleDateString('pt-BR');
+
+    // Validação simples e demonstração de envio (sem backend)
+    function enviarMensagem(e){
+      e.preventDefault();
+      const nome = document.getElementById('nome').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const msg = document.getElementById('mensagem').value.trim();
+
+      const formMsg = document.getElementById('formMsg');
+
+      if(!nome || !email || !msg){
+        formMsg.textContent = 'Por favor preencha todos os campos.';
+        return false;
+      }
+
+      // simula envio
+      formMsg.textContent = 'Enviando...';
+      setTimeout(()=>{
+        formMsg.textContent = `Obrigado, ${nome}! Sua mensagem foi recebida (simulação).`;
+        document.getElementById('contactForm').reset();
+      }, 700);
+
+      return false;
+    }
+  </script>
+</body>
+</html>
